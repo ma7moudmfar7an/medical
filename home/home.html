@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAI — Smart AI Medical Platform</title>
+    <meta name="description" content="AI-powered medical diagnosis platform. Upload scans, get instant AI analysis, connect with top doctors and book appointments.">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../shared/theme.css" rel="stylesheet">
+    <link href="home.css" rel="stylesheet">
+    <script src="../shared/dark-mode.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar (injected by navbar.js) -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+    <header class="hero-section">
+        <div class="hero-bg-shapes" aria-hidden="true">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal-left">
+                    <div class="section-badge mb-3" data-lang="hero_badge">AI-Powered Healthcare</div>
+                    <h1 class="hero-title" data-lang="hero_title">
+                        Smart Medical<br>Diagnosis with <span class="gradient-text">AI</span>
+                    </h1>
+                    <p class="hero-subtitle mt-3 mb-4" data-lang="hero_subtitle">
+                        Upload your scans, get instant AI-powered preliminary diagnoses and connect with the best specialists — all in one place.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="../diagnosis/diagnosis.html" class="btn btn-primary btn-lg rounded-pill px-5" data-lang="btn_start_diagnosis">
+                            <i class="bi bi-cpu me-2"></i>Start Diagnosis
+                        </a>
+                        <a href="../doctors/doctors.html" class="btn btn-outline-primary btn-lg rounded-pill px-5" data-lang="btn_find_doctor">
+                            Find a Doctor
+                        </a>
+                    </div>
+                    <!-- Trust strip -->
+                    <div class="hero-trust mt-5 d-flex align-items-center gap-4 flex-wrap">
+                        <div class="trust-item">
+                            <span class="trust-num" data-counter="12000">0</span><span>+</span>
+                            <span class="trust-label" data-lang="trust_patients">Patients</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <span class="trust-num" data-counter="98">0</span><span>%</span>
+                            <span class="trust-label" data-lang="trust_accuracy">Accuracy</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <span class="trust-num" data-counter="150">0</span><span>+</span>
+                            <span class="trust-label" data-lang="trust_doctors">Doctors</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal-right">
+                    <div class="hero-visual-wrap">
+                        <div class="hero-card-main glass-card p-4">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="hero-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-sm" style="color:var(--text-primary)">AI Analysis Report</div>
+                                    <div class="text-muted" style="font-size:0.8rem">Just now</div>
+                                </div>
+                                <span class="badge ms-auto" style="background:var(--secondary);color:white;border-radius:20px;padding:5px 12px;">Complete</span>
+                            </div>
+                            <div class="hero-scan-bar mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small class="fw-semibold" style="color:var(--text-secondary)">Confidence Score</small>
+                                    <small class="fw-bold" style="color:var(--primary)">96%</small>
+                                </div>
+                                <div class="progress" style="height:8px;border-radius:99px;background:var(--primary-light)">
+                                    <div class="progress-bar" style="width:96%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:99px;" role="progressbar"></div>
+                                </div>
+                            </div>
+                            <div class="hero-result-row d-flex gap-2">
+                                <div class="hero-result-badge"><i class="bi bi-activity text-danger"></i><span>ECG Normal</span></div>
+                                <div class="hero-result-badge"><i class="bi bi-lungs-fill" style="color:var(--secondary)"></i><span>Clear</span></div>
+                                <div class="hero-result-badge"><i class="bi bi-shield-check text-success"></i><span>Safe</span></div>
+                            </div>
+                        </div>
+                        <!-- Floating side cards -->
+                        <div class="hero-float-card float-card-top glass-card p-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="float-icon" style="background:var(--primary-light);color:var(--primary)">
+                                    <i class="bi bi-heart-pulse-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size:0.82rem;color:var(--text-primary)">Heart Rate</div>
+                                    <div style="font-size:0.78rem;color:var(--text-muted)">72 BPM — Normal</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-float-card float-card-bottom glass-card p-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="float-icon" style="background:#dcfce7;color:#16a34a">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" style="font-size:0.82rem;color:var(--text-primary)">AI Diagnosis</div>
+                                    <div style="font-size:0.78rem;color:var(--text-muted)">No anomalies detected</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         FEATURES SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="features-section py-6">
+        <div class="container">
+            <div class="text-center mb-5 reveal-up">
+                <div class="section-badge" data-lang="feat_badge">Platform Features</div>
+                <h2 class="section-title mt-2" data-lang="sec_features_title">Everything You Need,<br>In One Place</h2>
+                <p class="section-subtitle mx-auto mt-3" data-lang="sec_features_sub">From AI diagnosis to specialist booking — our platform covers your full healthcare journey.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal-up delay-1">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap" style="--feat-color: #1a56db;">
+                            <i class="bi bi-clipboard2-pulse-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_1_title">AI Diagnosis</h4>
+                        <p class="text-muted mb-0" data-lang="feat_1_desc">Upload X-rays, ECGs or reports for instant AI-powered preliminary analysis of various conditions.</p>
+                        <a href="../diagnosis/diagnosis.html" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            Try Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal-up delay-2">
+                    <div class="feature-card h-100 feature-card--highlight">
+                        <div class="feature-icon-wrap" style="--feat-color: #0ea5a0;">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_2_title">Expert Doctors</h4>
+                        <p class="text-muted mb-0" data-lang="feat_2_desc">Connect with verified specialists based on your AI diagnosis results and book appointments instantly.</p>
+                        <a href="../doctors/doctors.html" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            Browse <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal-up delay-3">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap" style="--feat-color: #7c3aed;">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_3_title">Smart Chat</h4>
+                        <p class="text-muted mb-0" data-lang="feat_3_desc">Chat with your doctor or ask our AI medical assistant for guidance anytime, anywhere.</p>
+                        <a href="../chat/chat.html" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            Chat Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal-up delay-2">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap" style="--feat-color: #f59e0b;">
+                            <i class="bi bi-calendar2-check-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_4_title">Easy Booking</h4>
+                        <p class="text-muted mb-0" data-lang="feat_4_desc">Book, reschedule or cancel appointments with top specialists in just a few clicks.</p>
+                        <a href="../booking/booking.html" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            Book Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal-up delay-3">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap" style="--feat-color: #dc2626;">
+                            <i class="bi bi-shield-check-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_5_title">Secure & Private</h4>
+                        <p class="text-muted mb-0" data-lang="feat_5_desc">Your medical data is fully encrypted and protected. We follow strict medical privacy standards.</p>
+                        <a href="#" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            Learn More <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal-up delay-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap" style="--feat-color: #0284c7;">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4 class="fw-bold mt-4 mb-2" data-lang="feat_6_title">Health Tracking</h4>
+                        <p class="text-muted mb-0" data-lang="feat_6_desc">Monitor your diagnosis history, appointments, and health trends from your personal dashboard.</p>
+                        <a href="../patient-dashboard/patient-dashboard.html" class="feature-link mt-3 d-inline-flex align-items-center gap-1" data-lang="feat_link">
+                            My Dashboard <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         HOW IT WORKS
+    ═══════════════════════════════════════════ -->
+    <section class="howitworks-section py-6">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 reveal-left">
+                    <div class="section-badge" data-lang="how_badge">Simple Process</div>
+                    <h2 class="section-title mt-2" data-lang="sec_howitworks_title">How Our AI<br>Works</h2>
+                    <p class="section-subtitle mt-3" data-lang="sec_howitworks_sub">Three simple steps to get your preliminary medical analysis in seconds.</p>
+                    <div class="steps-list mt-5">
+                        <div class="step-item reveal-up delay-1">
+                            <div class="step-num">01</div>
+                            <div>
+                                <h5 class="fw-bold mb-1" data-lang="step_1_title">Upload Your Scan</h5>
+                                <p class="text-muted mb-0" data-lang="step_1_desc">Upload your X-ray, ECG image, or PDF medical report to our secure platform.</p>
+                            </div>
+                        </div>
+                        <div class="step-item reveal-up delay-2">
+                            <div class="step-num">02</div>
+                            <div>
+                                <h5 class="fw-bold mb-1" data-lang="step_2_title">AI Analysis</h5>
+                                <p class="text-muted mb-0" data-lang="step_2_desc">Our deep learning models scan and detect anomalies or conditions within seconds.</p>
+                            </div>
+                        </div>
+                        <div class="step-item reveal-up delay-3">
+                            <div class="step-num">03</div>
+                            <div>
+                                <h5 class="fw-bold mb-1" data-lang="step_3_title">Get Results & Book</h5>
+                                <p class="text-muted mb-0" data-lang="step_3_desc">Receive a detailed report with confidence scores and book the right specialist instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal-right">
+                    <div class="howitworks-visual">
+                        <div class="hw-card glass-card p-4 mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="hw-step-icon"><i class="bi bi-file-earmark-arrow-up-fill"></i></div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold" style="color:var(--text-primary);font-size:0.92rem">X-Ray Image Uploaded</div>
+                                    <div class="progress mt-2" style="height:6px;border-radius:9px;background:var(--primary-light)">
+                                        <div class="progress-bar" style="width:100%;background:var(--primary);border-radius:9px;"></div>
+                                    </div>
+                                </div>
+                                <span class="badge" style="background:var(--primary-light);color:var(--primary);border-radius:20px;padding:5px 10px;font-size:0.78rem">Done ✓</span>
+                            </div>
+                        </div>
+                        <div class="hw-card glass-card p-4 mb-3 hw-active">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="hw-step-icon hw-icon-active"><i class="bi bi-cpu-fill"></i></div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold" style="color:var(--text-primary);font-size:0.92rem" data-lang="hw_processing">AI Processing...</div>
+                                    <div class="progress mt-2" style="height:6px;border-radius:9px;background:var(--primary-light)">
+                                        <div class="progress-bar animated-progress" style="width:72%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:9px;"></div>
+                                    </div>
+                                </div>
+                                <div class="hw-pulse"><span></span></div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="glass-card p-3 text-center">
+                                    <div class="fw-bold gradient-text" style="font-size:1.8rem">96%</div>
+                                    <div class="text-muted" style="font-size:0.8rem" data-lang="hw_confidence">Confidence</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="glass-card p-3 text-center">
+                                    <div class="fw-bold" style="font-size:1.8rem;color:var(--secondary)">&lt;3s</div>
+                                    <div class="text-muted" style="font-size:0.8rem" data-lang="hw_time">Analysis Time</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SERVICES PILLS
+    ═══════════════════════════════════════════ -->
+    <section class="services-section py-5 reveal-up">
+        <div class="container text-center">
+            <div class="section-badge mb-3" data-lang="serv_badge">What We Detect</div>
+            <h2 class="section-title mb-4" data-lang="sec_services_title">Comprehensive Medical Services</h2>
+            <div class="services-pills d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <div class="service-pill"><i class="bi bi-activity"></i><span data-lang="serv_1">Bone Fracture Detection</span></div>
+                <div class="service-pill"><i class="bi bi-heart-pulse-fill"></i><span data-lang="serv_2">Heart Disease Analysis</span></div>
+                <div class="service-pill"><i class="bi bi-droplet-fill"></i><span data-lang="serv_3">Diabetes Risk Screening</span></div>
+                <div class="service-pill"><i class="bi bi-bug-fill"></i><span data-lang="serv_4">Skin Disease Detection</span></div>
+                <div class="service-pill"><i class="bi bi-file-medical-fill"></i><span data-lang="serv_5">Report Analysis (PDF)</span></div>
+                <div class="service-pill"><i class="bi bi-lungs-fill"></i><span data-lang="serv_6">Lung Condition Screening</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA BANNER
+    ═══════════════════════════════════════════ -->
+    <section class="cta-section py-5 reveal-up">
+        <div class="container">
+            <div class="cta-card text-center">
+                <h2 class="fw-bold mb-3" style="color:white;" data-lang="cta_title">Ready to take control of your health?</h2>
+                <p class="mb-4" style="color:rgba(255,255,255,0.8);max-width:500px;margin:0 auto 1.5rem;" data-lang="cta_sub">Start your free AI diagnosis today. No registration required for the first scan.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="../diagnosis/diagnosis.html" class="btn btn-light btn-lg rounded-pill px-5 fw-bold" style="color:var(--primary)" data-lang="cta_btn1">
+                        <i class="bi bi-cpu me-2"></i>Start Free Diagnosis
+                    </a>
+                    <a href="../doctors/doctors.html" class="btn btn-outline-light btn-lg rounded-pill px-5" data-lang="cta_btn2">
+                        Find a Specialist
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../shared/lang.js"></script>
+    <script src="../shared/navbar.js"></script>
+    <script src="../shared/footer.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>
