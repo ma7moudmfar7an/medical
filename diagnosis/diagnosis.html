@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Diagnosis | MediAI</title>
+    
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../shared/theme.css" rel="stylesheet">
+    <link href="diagnosis.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar Container -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Page Header -->
+    <header class="page-header py-5 mb-5 text-white">
+        <div class="container py-4 text-center">
+            <span class="badge rounded-pill bg-white text-primary mb-3 shadow-sm px-3 py-2 fw-bold" data-lang="diag_badge">Smart Analysis</span>
+            <h1 class="display-5 fw-bold mb-3" data-lang="diag_title">New AI Diagnosis</h1>
+            <p class="lead opacity-75 mx-auto" style="max-width: 600px;" data-lang="diag_subtitle">Upload your medical scans or reports for an instant, preliminary AI analysis powered by deep learning.</p>
+        </div>
+        
+        <!-- Background Shapes (consistent with home/login) -->
+        <div class="header-shape shape-1"></div>
+        <div class="header-shape shape-2"></div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card p-4 p-md-5 reveal-up">
+                    <form id="diagnosisForm">
+                        <div class="row g-4 mb-5">
+                            <!-- Examination Type -->
+                            <div class="col-md-5">
+                                <label for="scanType" class="form-label fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+                                    <i class="bi bi-list-check text-primary"></i>
+                                    <span data-lang="diag_type_label">Select Examination Type</span>
+                                </label>
+                                <div class="examination-options">
+                                    <select class="form-select form-select-lg border-0 shadow-sm" id="scanType" required>
+                                        <option value="" disabled selected data-lang="diag_type_placeholder">Choose an option...</option>
+                                        <option value="xray_bone" data-lang="type_xray">X-Ray (Bone Fracture)</option>
+                                        <option value="skin_lesion" data-lang="type_skin">Skin Image (Dermatology)</option>
+                                        <option value="ecg_heart" data-lang="type_ecg">ECG / Heart Report</option>
+                                        <option value="blood_sugar" data-lang="type_blood">Blood Sugar (Diabetes)</option>
+                                        <option value="pdf_general" data-lang="type_pdf">General Medical Report (PDF)</option>
+                                    </select>
+                                    
+                                    <div class="mt-4 p-3 rounded-4 bg-light border-start border-primary border-4 small info-box">
+                                        <i class="bi bi-info-circle me-1 text-primary"></i>
+                                        <span data-lang="diag_info_text">Our AI models are specifically trained for these types of medical data.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload Zone -->
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+                                    <i class="bi bi-cloud-arrow-up text-primary"></i>
+                                    <span data-lang="diag_upload_label">Upload File</span>
+                                </label>
+                                
+                                <div class="upload-dropzone p-5 text-center" id="dropzone">
+                                    <div class="upload-content">
+                                        <div class="pulse-icon mb-3">
+                                            <i class="bi bi-file-earmark-arrow-up"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-1" data-lang="drag_drop">Drag and drop file here</h5>
+                                        <p class="text-muted small mb-3" data-lang="or_browse">or click to browse from your device</p>
+                                        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-bold" onclick="document.getElementById('fileInput').click()" data-lang="btn_browse">Browse Files</button>
+                                        <input type="file" id="fileInput" class="d-none" accept="image/jpeg, image/png, application/pdf">
+                                    </div>
+                                    
+                                    <!-- File Preview Overlay -->
+                                    <div id="previewArea" class="preview-overlay d-none">
+                                        <div class="preview-card glass-card">
+                                            <div id="previewMedia"></div>
+                                            <div class="p-3 bg-white border-top d-flex justify-content-between align-items-center">
+                                                <span class="text-truncate fw-medium small pe-3" id="fileNameDisplay">file_name.jpg</span>
+                                                <button type="button" class="btn btn-sm btn-light border p-1 rounded-circle remove-btn" onclick="clearPreview()">
+                                                    <i class="bi bi-x"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg" id="analyzeBtn">
+                                <span class="btn-text" data-lang="btn_analyze">Analyze with AI</span>
+                                <div class="spinner-border spinner-border-sm d-none" role="status"></div>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Analysis Loader (Hidden by default) -->
+                    <div id="analysisLoader" class="text-center py-5 d-none">
+                        <div class="ai-scanning-box mx-auto mb-4">
+                            <div class="scan-line"></div>
+                            <i class="bi bi-cpu display-4 text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2" data-lang="ai_analyzing">AI is analyzing your data...</h4>
+                        <p class="text-muted" data-lang="ai_analyzing_sub">Detecting anomalies and patterns using our neural network.</p>
+                        
+                        <div class="progress mt-4 mx-auto" style="height: 10px; max-width: 400px; border-radius: 5px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" id="analysisProgress"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Area -->
+                    <div id="resultArea" class="mt-5 d-none pt-4 border-top">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold" data-lang="diag_result_title">Analysis Results</h2>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <!-- Left: Confidence Gauge -->
+                            <div class="col-md-4 text-center">
+                                <div class="result-gauge-box p-4 bg-light rounded-4 border">
+                                    <div class="confidence-ring mb-3">
+                                        <svg viewBox="0 0 36 36" class="circular-chart">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <path class="circle" id="confidenceStroke" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <text x="18" y="20.35" class="percentage" id="confidenceLevel">0%</text>
+                                        </svg>
+                                    </div>
+                                    <h6 class="fw-bold text-uppercase mb-0 tracking-wider small" data-lang="hw_confidence">Confidence Score</h6>
+                                </div>
+                            </div>
+
+                            <!-- Right: Detailed Findings -->
+                            <div class="col-md-8">
+                                <div class="finding-details h-100 p-4 bg-white border rounded-4 shadow-sm">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <span class="badge bg-soft-success text-success mb-2 px-3 py-2" id="resultBadge">Detection Successful</span>
+                                            <h3 class="fw-bold mb-1" id="detectedCondition">Condition Name</h3>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i> PDF</button>
+                                    </div>
+                                    
+                                    <p class="text-secondary mb-4 p-3 bg-light rounded-3" id="medicalExplanation" style="font-size: 1.05rem; line-height: 1.6;"></p>
+                                    
+                                    <div class="d-flex flex-wrap gap-4 align-items-center mt-auto border-top pt-4">
+                                        <div>
+                                            <p class="text-muted small mb-1" data-lang="recommended">Recommended Action</p>
+                                            <p class="fw-bold mb-0 text-primary fs-5" id="recommendedSpecialist"></p>
+                                        </div>
+                                        <a href="../doctors/doctors.html" class="btn btn-primary btn-lg rounded-pill px-4 ms-auto fw-bold" data-lang="btn_book_specialist">Book Consultation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Disclaimer -->
+                        <div class="alert alert-warning border-0 p-3 mt-5 rounded-4 bg-soft-warning text-dark small" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <span data-lang="footer_disclaimer">Notice: This diagnosis is generated by an AI model as a preliminary check. It should NOT be considered a final medical diagnosis. Always consult a qualified physician.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../shared/lang.js"></script>
+    <script src="diagnosis.js"></script>
+    <script src="../shared/dark-mode.js"></script>
+    <script src="../shared/navbar.js"></script>
+    <script src="../shared/footer.js"></script>
+</body>
+</html>

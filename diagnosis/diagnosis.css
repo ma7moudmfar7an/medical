@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════
+   DIAGNOSIS PAGE — Premium Styles
+   ═══════════════════════════════════════ */
+
+/* --- Page Header (handled by theme.css) --- */
+.page-header {
+    border-radius: 0 0 3rem 3rem;
+}
+
+.header-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.header-shape.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--secondary);
+    top: -100px;
+    inset-inline-start: -50px;
+}
+
+.header-shape.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: #4A90E2;
+    bottom: -50px;
+    inset-inline-end: -20px;
+}
+
+/* --- Drag & Drop Zone --- */
+.upload-dropzone {
+    border: 3px dashed var(--input-border);
+    background: rgba(var(--primary-rgb), 0.02);
+    border-radius: 2rem;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.05);
+    transform: scale(1.02);
+}
+
+.upload-dropzone.dragover {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.1);
+    border-style: solid;
+}
+
+.pulse-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto;
+    animation: iconPulse 2s infinite ease-in-out;
+}
+
+@keyframes iconPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.4); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(var(--primary-rgb), 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
+}
+
+/* Preview Overlay */
+.preview-overlay {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.05);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+}
+
+.preview-card {
+    max-width: 90%;
+    max-height: 90%;
+    overflow: hidden;
+    position: relative;
+    animation: zoomIn 0.3s ease-out;
+}
+
+#previewMedia img {
+    max-width: 100%;
+    max-height: 180px;
+    display: block;
+    object-fit: contain;
+}
+
+#previewMedia iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+}
+
+/* --- AI Scanning Animation --- */
+.ai-scanning-box {
+    width: 120px;
+    height: 120px;
+    background: var(--bg-color);
+    border: 3px solid var(--primary);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.2);
+}
+
+.scan-line {
+    position: absolute;
+    top: -5px;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    z-index: 5;
+    animation: scanLineMove 2s infinite ease-in-out;
+}
+
+@keyframes scanLineMove {
+    0% { top: 10%; }
+    50% { top: 90%; }
+    100% { top: 10%; }
+}
+
+/* --- Confidence Gauge --- */
+.circular-chart {
+    display: block;
+    margin: 10px auto;
+    max-width: 140px;
+    max-height: 140px;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: var(--input-border);
+    stroke-width: 3.8;
+}
+
+.circle {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease-out;
+}
+
+.percentage {
+    fill: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.5rem;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.bg-soft-success { background-color: rgba(40, 167, 69, 0.1); }
+.bg-soft-warning { background-color: rgba(255, 193, 7, 0.1); }
+
+/* Dark Mode Tweaks */
+[data-bs-theme="dark"] .upload-dropzone {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+[data-bs-theme="dark"] .percentage {
+    fill: white;
+}
+
+[data-bs-theme="dark"] .finding-details {
+    background: #1e293b !important;
+}
+
+[data-bs-theme="dark"] .result-gauge-box,
+[data-bs-theme="dark"] .medical-explanation-box {
+    background: #1e293b !important;
+}
