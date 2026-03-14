@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - MediAI</title>
+    <!-- Bootstrap CSS -->
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../shared/theme.css" rel="stylesheet">
+    <link href="doctor-dashboard.css" rel="stylesheet">
+    <script src="../shared/dark-mode.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+    <!-- Premium Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../home/home.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="var(--primary-color)" class="bi bi-heptagon-half" viewBox="0 0 16 16">
+                  <path d="M7.779.052a.5.5 0 0 1 .442 0l6.015 2.888a.5.5 0 0 1 .26.368l1.48 6.5c.023.1-.005.203-.075.276l-4.43 4.606a.5.5 0 0 1-.36.16H4.887a.5.5 0 0 1-.36-.16L.098 10.084a.5.5 0 0 1-.075-.276l1.48-6.5a.5.5 0 0 1 .26-.368L7.779.052zM8 1.106 2.373 3.81 1.05 9.588 5.178 13.88H8V1.106z"/>
+                </svg>
+                MediAI <span class="badge bg-primary ms-2 rounded-pill px-3 shadow-sm" data-lang="badge_doctor_portal" style="font-size: 0.75rem;">Doctor Portal</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../home/home.html" data-lang="nav_home">Storefront Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../chat/chat.html" data-lang="nav_chat_patients">Patient Chat</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 pb-3 pb-lg-0">
+                    <a href="doctor-dashboard.html" class="nav-link fw-bold px-0 text-primary active" data-lang="nav_prof_dash">Dashboard</a>
+                    <button class="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="lang-btn dropdown-toggle shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="var(--primary-color)" class="bi bi-globe2" viewBox="0 0 16 16">
+                                <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855-.143.268-.276.56-.395.872.705.157 1.472.257 2.282.287zM4.249 3.539c.142-.384.304-.744.481-1.078a6.7 6.7 0 0 1 .597-.933A7.01 7.01 0 0 0 3.051 3.05c.362.184.763.349 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9.1 9.1 0 0 1-1.565-.667A6.96 6.96 0 0 0 1.018 7.5zm1.4-2.741a12.3 12.3 0 0 0-.4 2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332M8.5 5.09V7.5h2.99a12.3 12.3 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.6 13.6 0 0 1 7.5 10.91V8.5zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741zm-3.282 3.696c.12.312.252.604.395.872.552 1.035 1.218 1.65 1.887 1.855V11.91c-.81.03-1.577.13-2.282.287zm.11 2.276a6.7 6.7 0 0 1-.598-.933 8.9 8.9 0 0 1-.481-1.079 8.4 8.4 0 0 0-1.198.49 7.01 7.01 0 0 0 2.276 1.522zm-1.383-2.964A13.4 13.4 0 0 1 3.508 8.5h-2.49a6.96 6.96 0 0 0 1.362 3.675c.47-.258.995-.482 1.565-.667m6.728 2.964a7.01 7.01 0 0 0 2.275-1.521 8.4 8.4 0 0 0-1.197-.49 8.9 8.9 0 0 1-.481 1.078 6.7 6.7 0 0 1-.597.933M8.5 11.909v3.014c.67-.204 1.335-.82 1.887-1.855.143-.268.276-.56.395-.872A12.6 12.6 0 0 0 8.5 11.91zm3.555-.401c.57.185 1.095.409 1.565.667A6.96 6.96 0 0 0 14.982 8.5h-2.49a13.4 13.4 0 0 1-.437 3.008zM14.982 7.5a6.96 6.96 0 0 0-1.362-3.675c-.47.258-.995.482-1.565.667.248.92.4 1.938.437 3.008zM11.27 2.461c.177.334.339.694.482 1.078a8.4 8.4 0 0 0 1.196-.49 7.01 7.01 0 0 0-2.275-1.52c.218.283.418.597.597.932m-.488 1.343a7.8 7.8 0 0 0-.395-.872C9.835 1.897 9.17 1.282 8.5 1.077V4.09c.81-.03 1.577-.13 2.282-.287z"/>
+                            </svg>
+                            <span data-lang="btn_switch_lang">Language</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
+                            <li><a class="dropdown-item fw-medium py-2" href="#" onclick="toggleLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item fw-medium py-2" href="#" onclick="toggleLanguage('ar')">العربية (Arabic)</a></li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary rounded-pill px-4 shadow-sm" onclick="logout()" data-lang="nav_logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 flex-grow-1">
+        <h3 class="fw-bold mb-4" data-lang="doc_dash_welcome">Welcome, <span id="dashDoctorName">Doctor!</span></h3>
+        
+        <div class="row g-4 mb-4">
+            <!-- Stats overview -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm glass-card text-center p-4">
+                    <h1 class="display-4 fw-bold text-primary mb-0">8</h1>
+                    <p class="text-muted mb-0" data-lang="stat_today">Today's Appointments</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm glass-card text-center p-4">
+                    <h1 class="display-4 fw-bold text-success mb-0">12</h1>
+                    <p class="text-muted mb-0" data-lang="stat_reports">New Patient Reports</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm glass-card text-center p-4">
+                    <h1 class="display-4 fw-bold text-warning mb-0">3</h1>
+                    <p class="text-muted mb-0" data-lang="stat_urgent">Urgent AI Flags</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Today's Schedule -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm glass-card h-100">
+                    <div class="card-header bg-white border-bottom p-4 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                            <i class="bi bi-calendar-event" style="font-size:1.25rem;color:var(--primary-color);"></i>
+                            <span data-lang="doc_sched_title">Today's Schedule</span>
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="docAppointmentsList">
+                            <!-- Populated via Mock Data -->
+                            <div class="list-group-item p-4">
+                                <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                    <h6 class="mb-0 fw-bold">Alex Johnson</h6>
+                                    <span class="badge bg-secondary">09:00 AM</span>
+                                </div>
+                                <p class="mb-1 text-muted small">Follow-up check on recent X-Ray.</p>
+                                <button class="btn btn-sm btn-outline-primary mt-2" data-lang="btn_view_details">View Details</button>
+                            </div>
+                            <div class="list-group-item p-4">
+                                <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                    <h6 class="mb-0 fw-bold">Maria Garcia</h6>
+                                    <span class="badge bg-primary">10:30 AM</span>
+                                </div>
+                                <p class="mb-1 text-muted small">Consultation regarding diabetes risk report.</p>
+                                <button class="btn btn-sm btn-outline-primary mt-2" data-lang="btn_view_details">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Diagnoses & Reports to Review -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm glass-card h-100">
+                    <div class="card-header bg-white border-bottom p-4">
+                        <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                            <i class="bi bi-file-earmark-medical" style="font-size:1.25rem;color:var(--secondary-color);"></i>
+                            <span data-lang="doc_reports_title">Pending AI Reports Review</span>
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="border-0 px-4 py-3" data-lang="th_patient">Patient</th>
+                                        <th class="border-0 py-3" data-lang="th_type">Scan Type</th>
+                                        <th class="border-0 py-3" data-lang="th_ai_result">AI Result</th>
+                                        <th class="border-0 px-4 py-3 text-end" data-lang="th_action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="px-4 py-3 align-middle fw-medium">John Smith</td>
+                                        <td class="py-3 align-middle">Skin Image</td>
+                                        <td class="py-3 align-middle"><span class="badge bg-warning text-dark">Review Required</span></td>
+                                        <td class="px-4 py-3 align-middle text-end"><button class="btn btn-sm btn-primary" data-lang="btn_review">Review</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 align-middle fw-medium">Lisa Ray</td>
+                                        <td class="py-3 align-middle">ECG</td>
+                                        <td class="py-3 align-middle"><span class="badge bg-success">Normal</span></td>
+                                        <td class="px-4 py-3 align-middle text-end"><button class="btn btn-sm btn-primary" data-lang="btn_review">Review</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 MediAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../shared/lang.js"></script>
+    <script src="doctor-dashboard.js"></script>
+    <script src="../shared/dark-mode.js"></script>
+</body>
+</html>

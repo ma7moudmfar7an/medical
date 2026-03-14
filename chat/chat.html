@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - MediAI</title>
+    <!-- Bootstrap CSS -->
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../shared/theme.css" rel="stylesheet">
+    <link href="chat.css" rel="stylesheet">
+    <script src="../shared/dark-mode.js"></script>
+</head>
+<body class="vh-100 d-flex flex-column bg-body-tertiary">
+    <!-- Premium Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../home/home.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-heptagon-half" viewBox="0 0 16 16">
+                  <path d="M7.779.052a.5.5 0 0 1 .442 0l6.015 2.888a.5.5 0 0 1 .26.368l1.48 6.5c.023.1-.005.203-.075.276l-4.43 4.606a.5.5 0 0 1-.36.16H4.887a.5.5 0 0 1-.36-.16L.098 10.084a.5.5 0 0 1-.075-.276l1.48-6.5a.5.5 0 0 1 .26-.368L7.779.052zM8 1.106 2.373 3.81 1.05 9.588 5.178 13.88H8V1.106z"/>
+                </svg>
+                MediAI
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../home/home.html" data-lang="nav_home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../diagnosis/diagnosis.html" data-lang="nav_diagnosis">AI Diagnosis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../doctors/doctors.html" data-lang="nav_doctors">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../booking/booking.html" data-lang="nav_appointments">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="chat.html" data-lang="nav_chat">Chat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../ai-tools/ai-tools.html" data-lang="nav_tools">Medical AI Tools</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 pb-3 pb-lg-0">
+                    <a href="../patient-dashboard/patient-dashboard.html" class="nav-link fw-bold px-0 text-dark" id="navProfileBtn" data-lang="nav_profile">Profile</a>
+                    <button class="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="lang-btn dropdown-toggle shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="var(--primary-color)" class="bi bi-globe2" viewBox="0 0 16 16">
+                                <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855-.143.268-.276.56-.395.872.705.157 1.472.257 2.282.287zM4.249 3.539c.142-.384.304-.744.481-1.078a6.7 6.7 0 0 1 .597-.933A7.01 7.01 0 0 0 3.051 3.05c.362.184.763.349 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9.1 9.1 0 0 1-1.565-.667A6.96 6.96 0 0 0 1.018 7.5zm1.4-2.741a12.3 12.3 0 0 0-.4 2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332M8.5 5.09V7.5h2.99a12.3 12.3 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.6 13.6 0 0 1 7.5 10.91V8.5zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741zm-3.282 3.696c.12.312.252.604.395.872.552 1.035 1.218 1.65 1.887 1.855V11.91c-.81.03-1.577.13-2.282.287zm.11 2.276a6.7 6.7 0 0 1-.598-.933 8.9 8.9 0 0 1-.481-1.079 8.4 8.4 0 0 0-1.198.49 7.01 7.01 0 0 0 2.276 1.522zm-1.383-2.964A13.4 13.4 0 0 1 3.508 8.5h-2.49a6.96 6.96 0 0 0 1.362 3.675c.47-.258.995-.482 1.565-.667m6.728 2.964a7.01 7.01 0 0 0 2.275-1.521 8.4 8.4 0 0 0-1.197-.49 8.9 8.9 0 0 1-.481 1.078 6.7 6.7 0 0 1-.597.933M8.5 11.909v3.014c.67-.204 1.335-.82 1.887-1.855.143-.268.276-.56.395-.872A12.6 12.6 0 0 0 8.5 11.91zm3.555-.401c.57.185 1.095.409 1.565.667A6.96 6.96 0 0 0 14.982 8.5h-2.49a13.4 13.4 0 0 1-.437 3.008zM14.982 7.5a6.96 6.96 0 0 0-1.362-3.675c-.47.258-.995.482-1.565.667.248.92.4 1.938.437 3.008zM11.27 2.461c.177.334.339.694.482 1.078a8.4 8.4 0 0 0 1.196-.49 7.01 7.01 0 0 0-2.275-1.52c.218.283.418.597.597.932m-.488 1.343a7.8 7.8 0 0 0-.395-.872C9.835 1.897 9.17 1.282 8.5 1.077V4.09c.81-.03 1.577-.13 2.282-.287z"/>
+                            </svg>
+                            <span data-lang="btn_switch_lang">Language</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
+                            <li><a class="dropdown-item fw-medium py-2" href="#" onclick="toggleLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item fw-medium py-2" href="#" onclick="toggleLanguage('ar')">العربية (Arabic)</a></li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary rounded-pill px-4 shadow-sm" onclick="logout()" data-lang="nav_logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Chat Container -->
+    <div class="container-fluid flex-grow-1 overflow-hidden d-flex flex-column" style="max-height: calc(100vh - 60px);">
+        <div class="row h-100 flex-grow-1 pt-3 pb-3">
+            <!-- Sidebar list of conversations -->
+            <div class="col-md-4 col-lg-3 h-100 d-none d-md-block pe-md-0">
+                <div class="card h-100 border-0 shadow-sm glass-card rounded-start-4 rounded-end-0">
+                    <div class="card-header bg-white border-bottom p-3">
+                        <h6 class="mb-0 fw-bold" data-lang="chat_contacts">Contacts</h6>
+                    </div>
+                    <div class="list-group list-group-flush overflow-auto h-100" id="contactsList">
+                        <!-- Contacts popoulated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="col-md-8 col-lg-9 h-100 ps-md-0 d-flex flex-column">
+                <div class="card h-100 border-0 shadow-sm glass-card rounded-end-4 rounded-start-0 d-flex flex-column">
+                    <!-- Chat Header -->
+                    <div class="card-header bg-white border-bottom p-3 d-flex align-items-center">
+                        <button class="btn btn-sm btn-light d-md-none me-2" onclick="toggleContacts()">☰</button>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="position-relative">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;" id="chatHeaderIcon">
+                                    <i class="bi bi-robot" style="font-size:1.4rem;"></i>
+                                </div>
+                                <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-light rounded-circle" id="onlineStatusIndicator"></span>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold" id="chatHeaderName">MediAI Assistant</h6>
+                                <small class="text-success" id="chatHeaderStatus" data-lang="chat_online">Online</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat History (Scrollable) -->
+                    <div class="card-body p-4 overflow-auto flex-grow-1 bg-light" id="chatBox">
+                        <!-- AI Greeting (Default) -->
+                        <div class="chat-message received mb-3 d-flex flex-column align-items-start">
+                            <div class="message-bubble bg-white border text-dark p-3 rounded-4 shadow-sm" style="max-width: 75%; border-top-left-radius: 4px !important;">
+                                <p class="mb-0" data-lang="chat_ai_greeting">Hello! I am your MediAI Assistant. How can I help you today?</p>
+                            </div>
+                            <span class="small text-muted mt-1 px-1">Just now</span>
+                        </div>
+                        
+                        <!-- Dynamically populated via JS -->
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="card-footer bg-white border-top p-3">
+                        <form id="chatForm">
+                            <div class="input-group">
+                                <input type="text" class="form-control rounded-pill px-4" id="chatInput" placeholder="Type your message..." data-lang="ph_type_msg" autocomplete="off" required>
+                                <button class="btn btn-primary rounded-circle ms-2 shadow-sm d-flex align-items-center justify-content-center" type="submit" style="width: 45px; height: 45px;">
+                                    <i class="bi bi-send-fill"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../shared/lang.js"></script>
+    <script src="chat.js"></script>
+    <script src="../shared/dark-mode.js"></script>
+</body>
+</html>
